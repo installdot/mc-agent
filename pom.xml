@@ -21,6 +21,7 @@
                     <target>8</target>
                 </configuration>
             </plugin>
+
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-assembly-plugin</artifactId>
@@ -30,9 +31,15 @@
                         <descriptorRef>jar-with-dependencies</descriptorRef>
                     </descriptorRefs>
                     <archive>
-                        <manifestFile>
-                            src/main/resources/META-INF/MANIFEST.MF
-                        </manifestFile>
+                        <manifest>
+                            <mainClass>com.mcagent.AgentMain</mainClass>
+                        </manifest>
+                        <manifestEntries>
+                            <Premain-Class>com.mcagent.AgentMain</Premain-Class>
+                            <Agent-Class>com.mcagent.AgentMain</Agent-Class>
+                            <Can-Redefine-Classes>true</Can-Redefine-Classes>
+                            <Can-Retransform-Classes>true</Can-Retransform-Classes>
+                        </manifestEntries>
                     </archive>
                 </configuration>
                 <executions>
@@ -45,4 +52,5 @@
             </plugin>
         </plugins>
     </build>
+
 </project>
